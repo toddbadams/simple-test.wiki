@@ -38,11 +38,8 @@ A title to display when running tests under this module. It is defaulted to (nam
 
 ## Read-Only Properties
 
-#### `name` 
-The name of the angular module.
-
-#### `title` 
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+#### `angularModule` 
+A title to display when running tests under this module. It is defaulted to (name + ' module'). A angular module is a collection of services, directives, controllers, filters, and configuration information.
 
 #### `controllers` 
 A hashed object of controllers under test within the module.
@@ -50,8 +47,14 @@ A hashed object of controllers under test within the module.
 #### `directives` 
 A hashed object of controllers under test within the module.
 
+#### `name` 
+The name of the angular module.
+
 #### `services` 
 A hashed object of controllers under test within the module.
+
+#### `title` 
+A title to display when running tests under this module. It is defaulted to (name + ' module').
 
 #### `$compile` 
 The angular `$compile` object (available only within the `describe` methods' `testFn`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
@@ -77,31 +80,23 @@ The angular `$rootScope` object (available only within the `describe` methods' `
 
 ## Methods
 
-#### `addControllers(name, title [optional])` 
-
-Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.
+#### `addController(name, title [optional])` 
+Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
 
 #### `addDirective(name, title [optional])` [read only]
+Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
 
-Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.
-
-#### `addServices(name, title [optional])` [read only]
-
-Creates the `Service` object.  name is the angular controller name, and title is an optional display title.
-
+#### `addService(name, title [optional])` [read only]
+Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').
 
 #### `describe(testFn, title [optional])` [read only]
-
 Instantiates a mocha `describe` block with the optional display title. 
 
-
 A mocha `beforeEach` is instantiated which creates the angular module as a mock using angular mocks, which is then added as a property of the `Module`  as `angularModule`.  Additionally the following angular specific objects/functions are added as properties on the `Module`, which facilitate testing within the `testFn` function.
-
 
 After the `testFn` function completes a module level tear down function is run, based upon settings (see `dumpLogsOnTeardown()`). 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
 #### `dumpLogsOnTeardown()` 
-
 If added the contents of each of the `$log` logs will be written to the console during the module teardown.
