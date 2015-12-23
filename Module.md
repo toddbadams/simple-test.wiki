@@ -100,3 +100,20 @@ The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should
 
 #### `dumpLogsOnTeardown()` 
 If added the contents of each of the `$log` logs will be written to the console during the module teardown.
+
+#### `inject([mod1, mod2, ...])` 
+Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
+
+```javascript
+	angular.module('someAngularModule', ['secondModule']);
+```
+
+defines an angular module with the name 'someAngularModule', which has a dependency on another module 'secondModule'.  The test module should then be defined as:
+
+```javascript
+	_T.createModule('someAngularModule')
+		.inject('secondModule')
+		.describe(function(){
+			// test some stuff...
+		});
+```
