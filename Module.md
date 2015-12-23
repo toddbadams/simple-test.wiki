@@ -83,11 +83,41 @@ The angular `$rootScope` object (available only within the `describe` methods' `
 #### `addController(name, title [optional])` 
 Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
 
+```javascript
+	_T.createModule('someAngularModule')
+		.describe(function(){
+			this.addController('myCoolController')
+				.describe(function() {
+					// do some controller testing
+				});
+		});
+```
+
 #### `addDirective(name, title [optional])` [read only]
 Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
 
+```javascript
+	_T.createModule('someAngularModule')
+		.describe(function(){
+			this.addDirective('myCoolDirective')
+				.describe(function() {
+					// do some directive testing
+				});
+		});
+```
+
 #### `addService(name, title [optional])` [read only]
-Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').
+Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
+
+```javascript
+	_T.createModule('someAngularModule')
+		.describe(function(){
+			this.addService('myCoolService')
+				.describe(function() {
+					// do some filter testing
+				});
+		});
+```
 
 #### `describe(testFn, title [optional])` [read only]
 Instantiates a mocha `describe` block with the optional display title. 
