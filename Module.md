@@ -1,11 +1,9 @@
-# Module
-
 
 ## What is the Module?
 
 The `Module` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the "Module" methods are fluent, returning the module it's self.  This allow for chaining of methods, as shown.
+Each of the `Module` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
 
 ```javascript
 	var myModule;
@@ -15,19 +13,32 @@ Each of the "Module" methods are fluent, returning the module it's self.  This a
 		});
 ```
 
-In this example a `Module` is created with `_T.Module('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Module` object just created.
+In this example a `Module` is created with `_T.createModule('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Module` object just created.
 
 
 ## When to use a Module?
 
 Use a `Module`:
 
-1. At the start of every unit test set.
+1. At the start of every set of unit tests.
 
 
-## Module API
 
-### Properties
+## Constructor
+
+
+#### `_T.createModule(name, title [optional])`
+
+#### `name`
+
+The name of the angular module.
+
+#### `title` [optional]
+
+A title to display when running tests under this module. It is defaulted to (name + ' module').
+
+
+## Properties
 
 #### `name`
 
@@ -51,10 +62,10 @@ A hashed object of controllers under test within the module.
 
 
 
-### Methods
+## Methods
 
 
-#### `addControllers(name, title [optional)` 
+#### `addControllers(name, title [optional])` 
 
 Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.
 
