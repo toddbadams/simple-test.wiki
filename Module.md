@@ -30,40 +30,52 @@ Use a `Module`:
 #### `_T.createModule(name, title [optional])`
 
 #### `name`
-
 The name of the angular module.
 
 #### `title` [optional]
-
 A title to display when running tests under this module. It is defaulted to (name + ' module').
 
 
-## Properties
+## Read-Only Properties
 
-#### `name`
-
+#### `name` 
 The name of the angular module.
 
-#### `title` [optional]
-
+#### `title` 
 A title to display when running tests under this module. It is defaulted to (name + ' module').
 
-#### `controllers` [read only]
-
+#### `controllers` 
 A hashed object of controllers under test within the module.
 
-#### `directives` [read only]
-
+#### `directives` 
 A hashed object of controllers under test within the module.
 
-#### `services` [read only]
-
+#### `services` 
 A hashed object of controllers under test within the module.
 
+#### `$compile` 
+The angular `$compile` object (available only within the `describe` methods' `testFn`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
+
+#### `$controller` 
+The angular `$controller` object (available only within the `describe` methods' `testFn`). An angular service responsible for instantiating controllers.
+
+#### `$httpBackend` 
+The angular `$httpBackend` object (available only within the `describe` methods' `testFn`). A fake HTTP backend using angular mocks.
+
+#### `$injector` 
+The angular `$injector` object (available only within the `describe` methods' `testFn`). It is used to retrieve object instances.
+
+#### `$log` 
+The angular `$log` object (available only within the `describe` methods' `testFn`). Mock implementation of $log that gathers all logged messages in arrays (one array per logging level). These arrays are exposed as logs property of each of the level-specific log function, e.g. for level error the array is exposed as $log.error.logs.
+
+#### `$q` 
+The angular `$q` object (available only within the `describe` methods' `testFn`). This is angular's promise function.
+
+#### `$rootScope` 
+The angular `$rootScope` object (available only within the `describe` methods' `testFn`). Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
 
 
 ## Methods
-
 
 #### `addControllers(name, title [optional])` 
 
@@ -84,14 +96,6 @@ Instantiates a mocha `describe` block with the optional display title.
 
 
 A mocha `beforeEach` is instantiated which creates the angular module as a mock using angular mocks, which is then added as a property of the `Module`  as `angularModule`.  Additionally the following angular specific objects/functions are added as properties on the `Module`, which facilitate testing within the `testFn` function.
-
-* $injector
-* $compile
-* $controller
-* $rootScope
-* $httpBackend
-* $q
-* $log
 
 
 After the `testFn` function completes a module level tear down function is run, based upon settings (see `dumpLogsOnTeardown()`). 
