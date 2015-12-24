@@ -106,7 +106,7 @@ Creates the `Directive` object.  name is the angular controller name, and title 
 		});
 ```
 
-#### `addService(name, title [optional])` [read only]
+#### `addService(name, title [optional])` 
 Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
 
 ```javascript
@@ -119,7 +119,7 @@ Creates the `Service` object.  name is the angular controller name, and title is
 		});
 ```
 
-#### `describe(testFn, title [optional])` [read only]
+#### `describe(testFn, title [optional])` 
 Instantiates a mocha `describe` block with the optional display title. 
 
 A mocha `beforeEach` is instantiated which creates the angular module as a mock using angular mocks, which is then added as a property of the `Module`  as `angularModule`.  Additionally the following angular specific objects/functions are added as properties on the `Module`, which facilitate testing within the `testFn` function.
