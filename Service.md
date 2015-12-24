@@ -1,122 +1,79 @@
 
-## What is the Module?
+## What is the Factory?
 
-The `Module` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
+The `Factory` is a _T object the contains the angular service under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `Module` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
+Each of the `Factory` methods are fluent, allow for chaining of methods, as shown.
 
 ```javascript
-	var myModule;
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			myModule = this;
-		});
+_T.createModule('app.people.person')
+        .describe(function () {
+            this.createFactory('personDataService')
+                .describe(function () {
+					...
+                });
+        });
 ```
 
 In this example a `Module` is created with `_T.createModule('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Module` object just created.
 
+The `Factory` is created with `this.createFactory('personDataService')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Factory` object just created. 
 
-## When to use a Module?
 
-Use a `Module`:
+## When to use a Factory?
 
-1. At the start of every set of unit tests.
+Use a `Factory`:
+
+1. When testing an angular factory.
 
 
 
 ## Constructor
 
 
-#### `_T.createModule(name, title [optional])`
+#### `Module.createFactory(name, title [optional])`
 
 #### `name`
-The name of the angular module.
+The name of the angular factory.
 
 #### `title` [optional]
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+A title to display when running tests under this factory. It is defaulted to (name + ' Factory').
 
 
 ## Read-Only Properties
 
-#### `angularModule` 
-A title to display when running tests under this module. It is defaulted to (name + ' module'). A angular module is a collection of services, directives, controllers, filters, and configuration information.
+#### `angularFactory` 
+An angular Factory can create a service of any type, whether it be a primitive, object literal, function, or even an instance of a custom type.
 
-#### `controllers` 
-A hashed object of controllers under test within the module.
+#### `methods` 
+A hashed object of methods within the factory, specified with .
 
-#### `directives` 
-A hashed object of controllers under test within the module.
+#### `module` 
+The parent module object.
 
 #### `name` 
 The name of the angular module.
 
-#### `services` 
-A hashed object of controllers under test within the module.
-
 #### `title` 
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+A title to display when running tests under this factory. It is defaulted to (name + ' Factory').
 
-#### `$compile` 
-The angular `$compile` object (available only within the `describe` methods' `testFn`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
 
-#### `$controller` 
-The angular `$controller` object (available only within the `describe` methods' `testFn`). An angular service responsible for instantiating controllers.
-
-#### `$httpBackend` 
-The angular `$httpBackend` object (available only within the `describe` methods' `testFn`). A fake HTTP backend using angular mocks.
-
-#### `$injector` 
-The angular `$injector` object (available only within the `describe` methods' `testFn`). It is used to retrieve object instances.
-
-#### `$log` 
-The angular `$log` object (available only within the `describe` methods' `testFn`). Mock implementation of $log that gathers all logged messages in arrays (one array per logging level). These arrays are exposed as logs property of each of the level-specific log function, e.g. for level error the array is exposed as $log.error.logs.
-
-#### `$q` 
-The angular `$q` object (available only within the `describe` methods' `testFn`). This is angular's promise function.
-
-#### `$rootScope` 
-The angular `$rootScope` object (available only within the `describe` methods' `testFn`). Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
 
 
 ## Methods
 
-#### `addController(name, title [optional])` 
-Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
+#### `createMethod(name, args)` 
+Creates the `Method` object.  name is function name on the factory.  args is an array of arguments to pass to the method.
 
 ```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addController('myCoolController')
-				.describe(function() {
-					// do some controller testing
-				});
-		});
-```
-
-#### `addDirective(name, title [optional])` [read only]
-Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
-
-```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addDirective('myCoolDirective')
-				.describe(function() {
-					// do some directive testing
-				});
-		});
-```
-
-#### `addService(name, title [optional])` 
-Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
-
-```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addService('myCoolService')
-				.describe(function() {
-					// do some filter testing
-				});
-		});
+	_T.createModule('app.people.person')
+	        .describe(function () {
+	            this.createFactory('personDataService')
+	                .describe(function () {
+	                    this.createMethod('get', [personId])
+	                        .it('get the person data', function () { ... });
+	                });
+	        });
 ```
 
 #### `describe(testFn, title [optional])` 
@@ -127,9 +84,6 @@ A mocha `beforeEach` is instantiated which creates the angular module as a mock 
 After the `testFn` function completes a module level tear down function is run, based upon settings (see `dumpLogsOnTeardown()`). 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
-
-#### `dumpLogsOnTeardown()` 
-If added the contents of each of the `$log` logs will be written to the console during the module teardown.
 
 #### `inject([mod1, mod2, ...])` 
 Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
