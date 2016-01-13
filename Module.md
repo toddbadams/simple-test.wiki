@@ -1,31 +1,30 @@
 
-## What is the Module?
+## What is the ModuleTest?
 
-The `Module` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
+The `ModuleTest` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `Module` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
+Each of the `ModuleTest` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
 
 ```javascript
-	var myModule;
-	_T.createModule('someAngularModule')
+	var myModuleTest;
+	_T.createModuleTest('someAngularModule')
 		.describe(function(){
-			myModule = this;
+			myModuleTest = this;
 		});
 ```
 
-In this example a `Module` is created with `_T.createModule('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Module` object just created.
+In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `ModuleTest` object just created.
 
 
-## When to use a Module?
+## When to use a ModuleTest?
 
-Use a `Module`:
+Use a `ModuleTest`:
 
 1. At the start of every set of unit tests.
 
 
 
 ## Constructor
-
 
 #### `_T.createModule(name, title [optional])`
 
@@ -36,16 +35,23 @@ The name of the angular module.
 A title to display when running tests under this module. It is defaulted to (name + ' module').
 
 
+
 ## Read-Only Properties
 
-#### `angularModule` 
+#### `Module` 
 An angular module is a collection of services, directives, controllers, filters, and configuration information.
 
 #### `controllers` 
 A hashed object of controllers within the module.
 
+#### `controllerTests` 
+A hashed object of `_T` controller test objects.
+
 #### `directives` 
 A hashed object of directives within the module.
+
+#### `directiveTests` 
+A hashed object of `_T` directive test objects.
 
 #### `name` 
 The name of the angular module.
@@ -53,8 +59,11 @@ The name of the angular module.
 #### `services` 
 A hashed object of services under test within the module.
 
+#### `serviceTests` 
+A hashed object of `_T` service test objects.
+
 #### `title` 
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+A title to display when running tests under this module. 
 
 #### `$compile` 
 The angular `$compile` object (available only within `describe(testFn)`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
@@ -78,22 +87,23 @@ The angular `$q` object (available only within the `describe(testFn)`). This is 
 The angular `$rootScope` object (available only within the `describe(testFn)`). Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
 
 
+
 ## Methods
 
-#### `addController(name, title [optional])` 
+#### `createControllerTest(name, title [optional])` 
 Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
 
 ```javascript
-	_T.createModule('someAngularModule')
+	_T.createModuleTest('someAngularModule')
 		.describe(function(){
-			this.addController('myCoolController')
+			this.createControllerTest('myCoolController')
 				.describe(function() {
 					// do some controller testing
 				});
 		});
 ```
 
-#### `addDirective(name, title [optional])` [read only]
+#### `createDirectiveTest(name, title [optional])` 
 Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
 
 ```javascript
@@ -106,7 +116,7 @@ Creates the `Directive` object.  name is the angular controller name, and title 
 		});
 ```
 
-#### `addService(name, title [optional])` 
+#### `createServiceTest(name, title [optional])` 
 Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
 
 ```javascript

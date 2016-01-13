@@ -1,60 +1,57 @@
 
-## What is the Module?
+## What is the ControllerTest?
 
-The `Module` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
+The `ControllerTest` is a _T object the contains the angular controller under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `Module` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
+Each of the `ControllerTest` methods are fluent, returning itself, thus allow for chaining of methods, as shown.
 
 ```javascript
-	var myModule;
-	_T.createModule('someAngularModule')
+	_T.createModuleTest('someAngularModule')
 		.describe(function(){
-			myModule = this;
+			this.createControllerTest('myCoolController')
+				.describe(function() {
+					var controllerTest = this;
+				});
 		});
 ```
 
-In this example a `Module` is created with `_T.createModule('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Module` object just created.
+In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  This describe method takes a function which is bound to the `Module` object just created. 
+
+A  `ControllerTest` is created with `this.createControllerTest('myCoolController')` and then it's `describe` method is called. This describe method takes a function which is bound to the `ControllerTest` object just created. 
 
 
-## When to use a Module?
+## When to use a ControllerTest?
 
-Use a `Module`:
+Use a `ControllerTest`:
 
-1. At the start of every set of unit tests.
-
+1. At the start of every set of unit tests that cover an angular controller.
 
 
 ## Constructor
 
 
-#### `_T.createModule(name, title [optional])`
+#### `moduleTest.createControllerTest(name, title [optional])`
 
 #### `name`
-The name of the angular module.
+The name of the angular controller.
 
 #### `title` [optional]
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+A title to display when running tests under this controller. It is defaulted to (name + ' controller').
 
 
 ## Read-Only Properties
 
-#### `angularModule` 
-A title to display when running tests under this module. It is defaulted to (name + ' module'). A angular module is a collection of services, directives, controllers, filters, and configuration information.
+#### `Module` 
+An angular module is a collection of services, directives, controllers, filters, and configuration information.
 
-#### `controllers` 
-A hashed object of controllers under test within the module.
-
-#### `directives` 
-A hashed object of controllers under test within the module.
+#### `ModuleTest` 
+The parent `ModuleTest` object.
 
 #### `name` 
-The name of the angular module.
-
-#### `services` 
-A hashed object of controllers under test within the module.
+The name of the angular controller.
 
 #### `title` 
-A title to display when running tests under this module. It is defaulted to (name + ' module').
+A title to display when running tests under this controller. 
 
 #### `$compile` 
 The angular `$compile` object (available only within the `describe` methods' `testFn`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
@@ -74,50 +71,11 @@ The angular `$log` object (available only within the `describe` methods' `testFn
 #### `$q` 
 The angular `$q` object (available only within the `describe` methods' `testFn`). This is angular's promise function.
 
-#### `$rootScope` 
-The angular `$rootScope` object (available only within the `describe` methods' `testFn`). Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
+#### `$scope` 
+The angular `$scope` object (available only within the `describe` methods' `testFn`).  
 
 
 ## Methods
-
-#### `addController(name, title [optional])` 
-Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
-
-```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addController('myCoolController')
-				.describe(function() {
-					// do some controller testing
-				});
-		});
-```
-
-#### `addDirective(name, title [optional])` [read only]
-Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
-
-```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addDirective('myCoolDirective')
-				.describe(function() {
-					// do some directive testing
-				});
-		});
-```
-
-#### `addService(name, title [optional])` 
-Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
-
-```javascript
-	_T.createModule('someAngularModule')
-		.describe(function(){
-			this.addService('myCoolService')
-				.describe(function() {
-					// do some filter testing
-				});
-		});
-```
 
 #### `describe(testFn, title [optional])` 
 Instantiates a mocha `describe` block with the optional display title. 
@@ -128,10 +86,7 @@ After the `testFn` function completes a module level tear down function is run, 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
-#### `dumpLogsOnTeardown()` 
-If added the contents of each of the `$log` logs will be written to the console during the module teardown.
-
-#### `inject([mod1, mod2, ...])` 
+#### `inject([service1, service2, ...])` 
 Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
 
 ```javascript
