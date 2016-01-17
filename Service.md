@@ -1,16 +1,16 @@
 
-## What is the FactoryTest?
+## What is the ServiceTest?
 
-The `FactoryTest` is a _T object the contains the angular service under test as well as various properties and methods that aid in the unit test of an angular module.
+The `ServiceTest` is a _T object the contains the angular service under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `FactoryTest` methods are fluent, allow for chaining of methods, as shown.
+Each of the `ServiceTest` methods are fluent, allow for chaining of methods, as shown.
 
 ```javascript
 _T.createModuleTest('app.people.person')
         .describe(function () {
-            this.createFactoryTest('personDataService')
+            this.createServiceTest('personDataService')
                 .describe(function () {
-					var factoryTest = this;
+					var ServiceTest = this;
 					...
                 });
         });
@@ -18,36 +18,36 @@ _T.createModuleTest('app.people.person')
 
 In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  This describe method takes a function which is bound to the `ModuleTest` object just created.
 
-The `Factory` is created with `this.createFactory('personDataService')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Factory` object just created. 
+The `Service` is created with `this.createService('personDataService')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Service` object just created. 
 
 
-## When to use a FactoryTest?
+## When to use a ServiceTest?
 
-Use a `FactoryTest`:
+Use a `ServiceTest`:
 
-1. When testing an angular factory.
+1. When testing an angular service.
 
 
 
 ## Constructor
 
-#### `Module.createFactoryTest(name, title [optional])`
+#### `Module.createServiceTest(name, title [optional])`
 
 #### `name`
-The name of the angular factory.
+The name of the angular service.
 
 #### `title` [optional]
-A title to display when running tests under this factory. It is defaulted to (name + ' Factory').
+A title to display when running tests under this service. It is defaulted to (name + ' Service').
 
 
 
 ## Read-Only Properties
 
-#### `factory` 
-An angular Factory can create a service of any type, whether it be a primitive, object literal, function, or even an instance of a custom type.
+#### `service` 
+An angular Service can create a service of any type, whether it be a primitive, object literal, function, or even an instance of a custom type.
 
 #### `methods` 
-A hashed object of methods within the factory, specified with ___________.
+A hashed object of methods within the Service, specified with ___________.
 
 #### `module` 
 The parent angular module object.
@@ -56,10 +56,10 @@ The parent angular module object.
 The parent `_T` module test object.
 
 #### `name` 
-The name of the angular factory.
+The name of the angular service.
 
 #### `title` 
-A title to display when running tests under this factory. 
+A title to display when running tests under this service. 
 
 
 
@@ -67,12 +67,12 @@ A title to display when running tests under this factory.
 ## Methods
 
 #### `createMethodTest(name, args)` 
-Creates the `MethodTest` object.  name is function name on the factory.  args is an array of arguments to pass to the method.
+Creates the `MethodTest` object.  name is function name on the service.  args is an array of arguments to pass to the method.
 
 ```javascript
 	_T.createModuleTest('app.people.person')
 	        .describe(function () {
-	            this.createFactoryTest('personDataService')
+	            this.createServiceTest('personDataService')
 	                .describe(function () {
 	                    this.createMethodTest('get', [personId])
 	                        .it('get the person data', function () { ... });

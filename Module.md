@@ -38,9 +38,6 @@ A title to display when running tests under this module. It is defaulted to (nam
 
 ## Read-Only Properties
 
-#### `Module` 
-An angular module is a collection of services, directives, controllers, filters, and configuration information.
-
 #### `controllers` 
 A hashed object of controllers within the module.
 
@@ -52,6 +49,12 @@ A hashed object of directives within the module.
 
 #### `directiveTests` 
 A hashed object of `_T` directive test objects.
+
+#### `injectedModules` 
+A hashed object of injected angular modules.
+
+#### `module` 
+An angular module is a collection of services, directives, controllers, filters, and configuration information.
 
 #### `name` 
 The name of the angular module.
