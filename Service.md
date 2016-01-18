@@ -143,14 +143,9 @@ A title to display when running tests under this service. It is defaulted to (na
 
 ## Read-Only Properties
 
-#### `service` 
+#### `angular Service` 
 An angular Service can create a service of any type, whether it be a primitive, object literal, function, or even an instance of a custom type.
 
-#### `methods` 
-A hashed object of methods within the Service, specified with ___________.
-
-#### `module` 
-The parent angular module object.
 
 #### `moduleTest` 
 The parent `_T` module test object.
@@ -169,17 +164,6 @@ A title to display when running tests under this service.
 #### `createMethodTest(name, args)` 
 Creates the `MethodTest` object.  name is function name on the service.  args is an array of arguments to pass to the method.
 
-```javascript
-	_T.createModuleTest('app.people.person')
-	        .describe(function () {
-	            this.createServiceTest('personDataService')
-	                .describe(function () {
-	                    this.createMethodTest('get', [personId])
-	                        .it('get the person data', function () { ... });
-	                });
-	        });
-```
-
 #### `describe(testFn, title [optional])` 
 Instantiates a mocha `describe` block with the optional display title. 
 
@@ -189,7 +173,7 @@ After the `testFn` function completes a module level tear down function is run, 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
-#### `inject([service1, service2, ...])` 
+#### `inject([service1, service2, ...])` TBD
 Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus    allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
 
 ```javascript

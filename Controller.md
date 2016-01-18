@@ -3,16 +3,16 @@
 
 The `ControllerTest` is a _T object the contains the angular controller under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `ControllerTest` methods are fluent, returning itself, thus allow for chaining of methods, as shown.
+Each of the `ControllerTest` methods are fluent, returning itself, thus allow for chaining of methods.The following code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/controllers](https://github.com/toddbadams/simple-test/tree/master/samples/controllers)
 
+### The Controller Under Test
 ```javascript
-	_T.createModuleTest('someAngularModule')
-		.describe(function(){
-			this.createControllerTest('myCoolController')
-				.describe(function() {
-					var controllerTest = this;
-				});
-		});
+
+```
+
+### The Controller Specification
+```javascript
+
 ```
 
 In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  This describe method takes a function which is bound to the `Module` object just created. 
