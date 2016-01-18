@@ -3,17 +3,34 @@
 
 The `ModuleTest` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `ModuleTest` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown.
+Each of the `ModuleTest` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown. The code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest](https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest)
 
+### The module under test
 ```javascript
-	var myModuleTest;
-	_T.createModuleTest('someAngularModule')
-		.describe(function(){
-			myModuleTest = this;
-		});
+    angular.module('myModule', [])
+        .value('mySpecialObject', { id: 123 })
+        .constant('myConstant', 456);
 ```
 
-In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `ModuleTest` object just created.
+### The module specification
+```javascript
+_T.createModuleTest('myModule')
+    .describe(function() {
+        var myModuleTest = this;
+        it('mySpecialObject should have id of 123', function () {
+            var result = myModuleTest.$injector.get('mySpecialObject');
+            result.id.should.equal(123);
+        });
+        it('myConstant should have value of 456', function() {
+            var result = myModuleTest.$injector.get('myConstant');
+            result.should.equal(456);
+        });
+    });
+```
+
+In this example a `ModuleTest` is created with `_T.createModuleTest('myModule')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `ModuleTest` object just created.
+
+
 
 
 ## When to use a ModuleTest?
