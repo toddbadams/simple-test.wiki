@@ -116,17 +116,17 @@ Each of the `ServiceTest` methods are fluent, allow for chaining of methods. The
         });
 ```
 
-In this example a `ModuleTest` is created with `_T.createModuleTest('someAngularModule')` and then it's `describe` method is called.  This describe method takes a function which is bound to the `ModuleTest` object just created.
+In this example a `ModuleTest` is created with `_T.createModuleTest(LOGGING_MODULE_NAME)` and then it's `describe` method is called.  This describe method takes a function which is bound to the `ModuleTest` object just created and is assigned to `loggingModule`.
 
-The `Service` is created with `this.createService('personDataService')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `Service` object just created. 
+#### Testing The Constant
+A `ServiceTest` is created with `this.createServiceTest(LOGGING_DEBUG_ENABLED_CONSTANT, 'loggingDebugEnabled Constant')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `ServiceTest` object just created  and is assigned to `loggingDebugEnabledTest`. Within the `loggingDebugEnabledTest` object the `angularService` property is accessed and tested with `loggingDebugEnabledTest.angularService.should.true;`.
 
 
 ## When to use a ServiceTest?
 
 Use a `ServiceTest`:
 
-1. When testing an angular service.
-
+1. When testing an angular service, factory, value, constant, or filter.
 
 
 ## Constructor
