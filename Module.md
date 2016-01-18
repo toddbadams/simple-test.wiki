@@ -3,16 +3,16 @@
 
 The `ModuleTest` is a _T object the contains the angular module under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `ModuleTest` methods are fluent, returning the module itself, thus allow for chaining of methods, as shown. The code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest](https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest)
+Each of the `ModuleTest` methods are fluent, returning the module itself, thus allow for chaining of methods. The following code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest](https://github.com/toddbadams/simple-test/tree/master/samples/ModuleTest)
 
-### The module under test
+### The Module Under Test
 ```javascript
     angular.module('myModule', [])
         .value('mySpecialObject', { id: 123 })
         .constant('myConstant', 456);
 ```
 
-### The module specification
+### The Module Specification
 ```javascript
 _T.createModuleTest('myModule')
     .describe(function() {
@@ -77,32 +77,32 @@ A hashed object of `_T` service test objects.
 A title to display when running tests under this module. 
 
 #### `$compile` 
-The angular `$compile` object (available only within `describe(testFn)`). Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
+The angular `$compile` object **(available only within `describe(testFn)`)**. Compiles an HTML string or DOM into a template and produces a template function, which can then be used to link a scope and template together.
 
 #### `$controller` 
-The angular `$controller` object (available only within the `describe(testFn)`). An angular service responsible for instantiating controllers.
+The angular `$controller` object **(available only within the `describe(testFn)`)**. An angular service responsible for instantiating controllers.
 
 #### `$httpBackend` 
-The angular `$httpBackend` object (available only within the `describe(testFn)`). A fake HTTP backend using angular mocks.
+The angular `$httpBackend` object **(available only within the `describe(testFn)`)**. A fake HTTP backend using angular mocks.
 
 #### `$injector` 
-The angular `$injector` object (available only within the `describe(testFn)`). It is used to retrieve object instances.
+The angular `$injector` object **(available only within the `describe(testFn)`)**. It is used to retrieve object instances.
 
 #### `$log` 
-The angular `$log` object (available only within the `describe(testFn)`). Mock implementation of $log that gathers all logged messages in arrays (one array per logging level). These arrays are exposed as logs property of each of the level-specific log function, e.g. for level error the array is exposed as $log.error.logs.
+The angular `$log` object **(available only within the `describe(testFn)`)**. Mock implementation of $log that gathers all logged messages in arrays (one array per logging level). These arrays are exposed as logs property of each of the level-specific log function, e.g. for level error the array is exposed as $log.error.logs.
 
 #### `$q` 
-The angular `$q` object (available only within the `describe(testFn)`). This is angular's promise function.
+The angular `$q` object **(available only within the `describe(testFn)`)**. This is angular's promise function.
 
 #### `$rootScope` 
-The angular `$rootScope` object (available only within the `describe(testFn)`). Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
+The angular `$rootScope` object **(available only within the `describe(testFn)`)**. Every application has a single root scope. All other scopes are descendant scopes of the root scope. 
 
 
 
 ## Methods
 
-#### `createControllerTest(name, title [optional])` 
-Creates the `Controller` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
+#### `createControllerTest(name, title [optional])`  (TBD)
+Creates the `ControllerTest` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Controller').
 
 ```javascript
 	_T.createModuleTest('someAngularModule')
@@ -114,8 +114,8 @@ Creates the `Controller` object.  name is the angular controller name, and title
 		});
 ```
 
-#### `createDirectiveTest(name, title [optional])` 
-Creates the `Directive` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
+#### `createDirectiveTest(name, title [optional])`  (TBD)
+Creates the `DirectiveTest` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Directive').
 
 ```javascript
 	_T.createModule('someAngularModule')
@@ -128,7 +128,7 @@ Creates the `Directive` object.  name is the angular controller name, and title 
 ```
 
 #### `createServiceTest(name, title [optional])` 
-Creates the `Service` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, and filters.
+Creates the `ServiceTest` object.  name is the angular controller name, and title is an optional display title.  The title is defaulted to (name + ' Service').  This method can be used to test angular services, factories, values, constands, and filters.
 
 ```javascript
 	_T.createModule('someAngularModule')
@@ -149,10 +149,10 @@ After the `testFn` function completes a module level tear down function is run, 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
-#### `dumpLogsOnTeardown()` 
+#### `dumpLogsOnTeardown()`  (TBD)
 If added the contents of each of the `$log` logs will be written to the console during the module teardown.
 
-#### `inject([mod1, mod2, ...])` 
+#### `inject([mod1, mod2, ...])`  (TBD)
 Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
 
 ```javascript

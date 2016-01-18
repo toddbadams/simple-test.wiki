@@ -3,15 +3,115 @@
 
 The `ServiceTest` is a _T object the contains the angular service under test as well as various properties and methods that aid in the unit test of an angular module.
 
-Each of the `ServiceTest` methods are fluent, allow for chaining of methods, as shown.
+Each of the `ServiceTest` methods are fluent, allow for chaining of methods. The following code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/LoggingService](https://github.com/toddbadams/simple-test/tree/master/samples/LoggingService)
 
+### The Service Under Test
 ```javascript
-_T.createModuleTest('app.people.person')
-        .describe(function () {
-            this.createServiceTest('personDataService')
-                .describe(function () {
-					var ServiceTest = this;
-					...
+(function () {
+
+    angular.module('s.logging', ['ng'])
+        .config(config)
+        .constant('loggingDebugEnabled', true)
+		.factory('loggingService', loggingService);
+
+    config.$inject = ['$logProvider', 'loggingDebugEnabled'];
+    function config($logProvider, loggingDebugEnabled) {
+        $logProvider.debugEnabled(loggingDebugEnabled);
+    }
+
+    /**
+     * The logging service
+     */
+    loggingService.$inject = ['$log'];
+    function loggingService($log) {
+
+        function log(method, message, data, source) {
+            $log[method]({
+                message: message,
+                data: data,
+                source: source
+            });
+        }
+
+        function logger(source) {
+            return {
+                debug: function (message, data) {
+                    return log('debug', message, data, source);
+                },
+                error: function (message, data) {
+                    return log('error', message, data, source);
+                }
+            };
+        }
+
+        return {
+            logger: logger
+        }
+    }
+})();
+```
+
+### The Service Specification
+```javascript
+    var LOGGING_MODULE_NAME = 's.logging',
+        LOGGING_SERVICE_NAME = 'loggingService',
+        LOGGING_DEBUG_ENABLED_CONSTANT = 'loggingDebugEnabled';
+
+    //      test data
+    var message = '854b61fb-5ed1-4bfc-99e5-02e82ed982be',
+        data = 'e19b6257-70a9-4ffb-9128-2b948135eb17',
+        source = '40f51c9d-a654-4c1a-9a32-2b920068c3b7';
+
+    _T.createModuleTest(LOGGING_MODULE_NAME)
+        .describe(function() {
+            var loggingModule = this;
+
+            this.createServiceTest(LOGGING_DEBUG_ENABLED_CONSTANT, 'loggingDebugEnabled Constant')
+                .describe(function() {
+                    var loggingDebugEnabledTest = this;
+                    it('Should be true.', function() {
+                        loggingDebugEnabledTest.angularService.should.true;
+                    });
+                });
+
+            this.createServiceTest(LOGGING_SERVICE_NAME)
+                .describe(function() {
+                    var logger,
+                        loggingService = this;
+
+                    beforeEach(function() {
+                        logger = loggingService.angularService.logger(source);
+                    });
+
+                    describe('The debug method', function() {
+                        beforeEach(function() {
+                            logger.debug(message, data);
+                        });
+
+                        it('Should call $log.debug with a message.', function() {
+                            loggingModule.$log.debug.logs.length.should.be.equal(1);
+                            loggingModule.$log.debug.logs[0][0].should.eql({
+                                message: message,
+                                data: data,
+                                source: source
+                            });
+                        });
+                    });
+
+                    describe('The error method', function() {
+                        beforeEach(function() {
+                            logger.error(message, data);
+                        });
+
+                        it('Should call $log.error with a message.', function() {
+                            loggingModule.$log.error.logs.length.should.be.equal(1);
+                            loggingModule.$log.error.logs[0][0].should.eql({
+                                message: message,
+                                data: data,
+                                source: source
+                            });
+                        });
+                    });
                 });
         });
 ```
