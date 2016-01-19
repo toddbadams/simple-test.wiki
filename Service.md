@@ -190,19 +190,8 @@ After the `testFn` function completes a module level tear down function is run, 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
-#### `inject([service1, service2, ...])` TBD
-Creates a number of empty angular modules with the names provided, such as mod1, mod2, etc.  If the module under test has a dependency on second module, the second module is listed in the inject array.  This replaces it (if it exists) with an empty module, thus    allowing the services, directives, controllers, filters, and configuration information to be stubbed or mocked.  For example a module defined in code as:
+#### `injectService({ name: 'myservice': value: { mymethod: sinon.stub() })` 
+Unit testing means testing in isolation, so dependencies on a service should be mocked or stubbed.  The `injectService` creates a mocked service and inserts it into angular with the `angular.mock.module({'myService': function() { return { mymethod: sinon.stub() }; })`.
 
-```javascript
-	angular.module('someAngularModule', ['secondModule']);
-```
+With angular.JS we can have multiple modules within an application but there is only one injector. When adding two services with the same same, even from different modules, will result in the second service overriding the first.  This allows us to override previously registered services with mocked/stubbed versions for testing.
 
-defines an angular module with the name 'someAngularModule', which has a dependency on another module 'secondModule'.  The test module should then be defined as:
-
-```javascript
-	_T.createModule('someAngularModule')
-		.inject('secondModule')
-		.describe(function(){
-			// test some stuff...
-		});
-```
