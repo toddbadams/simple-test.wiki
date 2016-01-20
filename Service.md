@@ -5,7 +5,11 @@ The `ServiceTest` is a _T object the contains the angular service under test as 
 
 Each of the `ServiceTest` methods are fluent, allow for chaining of methods. The following code sample is located at: [https://github.com/toddbadams/simple-test/tree/master/samples/LoggingService](https://github.com/toddbadams/simple-test/tree/master/samples/LoggingService)
 
+## A Logging Service Example
+The following example illustrates a a logging service which has dependencies on two other services.  the `$log` service is an angular service, and the `toaster` service is an internal or 3rd party service that displays the message in a toast style pop-up.
+
 ### The Service Under Test
+
 ```javascript
 (function () {
     'use strict';
@@ -135,8 +139,172 @@ _T.createModuleTest('s.logging')
 
 In this example a `ModuleTest` is created with `_T.createModuleTest(LOGGING_MODULE_NAME)` and then it's `describe` method is called.  This describe method takes a function which is bound to the `ModuleTest` object just created and is assigned to `loggingModule`.
 
-#### Testing The Constant
+### Testing The Constant
 A `ServiceTest` is created with `this.createServiceTest(LOGGING_DEBUG_ENABLED_CONSTANT, 'loggingDebugEnabled Constant')` and then it's `describe` method is called.  The describe method takes a function which is bound to the `ServiceTest` object just created  and is assigned to `loggingDebugEnabledTest`. Within the `loggingDebugEnabledTest` object the `angularService` property is accessed and tested with `loggingDebugEnabledTest.angularService.should.true;`.
+
+## A Data Service Example
+In this example a person object is consumed and updated via a REST API. In a more complex senario the model portion of this service can be abstracted into a seperate service, however for the sake of demonstration, the model and the backend calls are in this service. 
+
+### The Service Under Test
+```javascript
+(function () {
+    'use strict';
+
+    angular.module('s.data', ['ng'])
+		.factory('dataService', dataService);
+
+    /**
+     * The data service
+     */
+    dataService.$inject = ['$http'];
+    function dataService($http) {
+
+        function getPerson(id) {
+            return $http({
+                    method: 'GET',
+                    url: 'http://api.samples.com/person/' + id
+                }).
+                then(function(result) {
+                    return new Person(result.data);
+                });
+        }
+
+        function updatePerson(id, person) {
+            return $http({
+                    method: 'PUT',
+                    url: 'http://api.samples.com/person/' + id,
+                    data: person.toPutModel()
+                }).
+                then(function(result) {
+                    return new Person(result.data);
+                });
+        }
+
+        function createPerson(data) {
+            return new Person(data);
+        }
+
+        return {
+            getPerson: getPerson,
+            updatePerson: updatePerson,
+            createPerson: createPerson
+        }
+    }
+
+    var Person = (function () {
+        var p = function (data) {
+            this.first = data.first;
+            this.last = data.last;
+            this.full = this.first + ' ' + this.last;
+            this.dob = new Date(data.dob);
+            return this;
+        }
+        p.prototype.age = function (date) {
+            var ageDifMs = date - this.dob;
+            var ageDate = new Date(ageDifMs); // miliseconds from epoch
+            return Math.abs(ageDate.getUTCFullYear() - 1970);
+        }
+        p.prototype.toPutModel = function() {
+            return {
+                first: this.first,
+                last: this.last,
+                dob: this.dob.toString()
+            }
+        }
+        return p;
+    })();
+})();
+```
+
+### The Service Specification
+```javascript
+
+var
+    id = 1,
+    first = '854b61fb-5ed1-4bfc-99e5-02e82ed982be',
+    last = 'e19b6257-70a9-4ffb-9128-2b948135eb17',
+    dob = '1990-08-24';
+
+_T.createModuleTest('s.data')
+        .describe(function () {
+            this.createServiceTest('dataService')
+                .describe(function () {
+                    var dataServiceTest = this,
+                        result;
+
+                    describe('createPerson', function () {
+                        beforeEach(function () {
+                            result = dataServiceTest.angularService.createPerson({
+                                first: first,
+                                last: last,
+                                dob: dob
+                            });
+                        });
+
+                        it('Should return a valid full name.', function () {
+                            result.full.should.be.equal(first + ' ' + last);
+                        });
+
+                        it('Should calculate the correct age.', function () {
+                            var now = new Date(2016, 1, 15);
+                            result.age(now).should.be.equal(25);
+                        });
+                    });
+
+                    describe('getPerson', function () {
+                        beforeEach(function () {
+                            result = dataServiceTest.httpMethod('getPerson', id, {
+                                method: 'GET',
+                                url: 'http://api.samples.com/person/' + id,
+                                response: {
+                                    first: first,
+                                    last: last,
+                                    dob: dob
+                                }
+                            });
+                        });
+
+                        it('Should return a valid full name.', function () {
+                            result.full.should.be.equal(first + ' ' + last);
+                        });
+
+                        it('Should calculate the correct age.', function () {
+                            var now = new Date(2016, 1, 15);
+                            result.age(now).should.be.equal(25);
+                        });
+                    });
+
+                    describe('updatePerson', function () {
+                        beforeEach(function () {
+                            var p = dataServiceTest.angularService.createPerson({
+                                first: first,
+                                last: last,
+                                dob: dob
+                            });
+                            result = dataServiceTest.httpMethod('updatePerson', [id, p], {
+                                method: 'PUT',
+                                url: 'http://api.samples.com/person/' + id,
+                                response: {
+                                    first: first,
+                                    last: last,
+                                    dob: dob
+                                }
+                            });
+                        });
+
+                        it('Should return a valid full name.', function () {
+                            result.full.should.be.equal(first + ' ' + last);
+                        });
+
+                        it('Should calculate the correct age.', function () {
+                            var now = new Date(2016, 1, 15);
+                            result.age(now).should.be.equal(25);
+                        });
+                    });
+                });
+        });
+```
+
 
 
 ## When to use a ServiceTest?
@@ -191,7 +359,7 @@ After the `testFn` function completes a module level tear down function is run, 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
 #### `injectService({ name: 'myservice': value: { mymethod: sinon.stub() })` 
-Unit testing means testing in isolation, so dependencies on a service should be mocked or stubbed.  The `injectService` creates a mocked service and inserts it into angular with the `angular.mock.module({'myService': function() { return { mymethod: sinon.stub() }; })`.
+Unit testing means testing in isolation, so dependencies on a service should be mocked or stubbed.  The `injectService` creates a mocked service and inserts it into angular with `angular.mock.module({'myService': function() { return { mymethod: sinon.stub() }; })`.
 
-With angular.JS we can have multiple modules within an application but there is only one injector. When adding two services with the same same, even from different modules, will result in the second service overriding the first.  This allows us to override previously registered services with mocked/stubbed versions for testing.
+With angular.JS we can have multiple modules within an application but there is only one injector. Adding two services with the same name, even from different modules, will result in the second service overriding the first.  This allows us to override previously registered services with mocked/stubbed versions for testing.
 
