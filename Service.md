@@ -217,8 +217,8 @@ In this example a person object is consumed and updated via a REST API. In a mor
 ```
 
 ### The Service Specification
-```javascript
 
+```javascript
 var
     id = 1,
     first = '854b61fb-5ed1-4bfc-99e5-02e82ed982be',
@@ -232,7 +232,7 @@ _T.createModuleTest('s.data')
                     var dataServiceTest = this,
                         result;
 
-                    describe('createPerson', function () {
+                    describe('The create method', function () {
                         beforeEach(function () {
                             result = dataServiceTest.angularService.createPerson({
                                 first: first,
@@ -251,7 +251,7 @@ _T.createModuleTest('s.data')
                         });
                     });
 
-                    describe('getPerson', function () {
+                    describe('The get method', function () {
                         beforeEach(function () {
                             result = dataServiceTest.httpMethod('getPerson', id, {
                                 method: 'GET',
@@ -274,7 +274,7 @@ _T.createModuleTest('s.data')
                         });
                     });
 
-                    describe('updatePerson', function () {
+                    describe('The update method', function () {
                         beforeEach(function () {
                             var p = dataServiceTest.angularService.createPerson({
                                 first: first,
@@ -305,7 +305,25 @@ _T.createModuleTest('s.data')
         });
 ```
 
+This specification defines the module, the service, then creates a describe block for each of the methods in the service; `createPerson`, `getPerson`, `updatePerson`. The following code is used to test a service method that is backed by an HTTP call:
 
+ 
+```javascript
+    beforeEach(function () {
+        result = dataServiceTest.httpMethod('getPerson', id, {
+            method: 'GET',
+            url: 'http://api.samples.com/person/' + id,
+            response: {
+                first: first,
+                last: last,
+                dob: dob
+            }
+        });
+    });
+
+```
+
+This calls the `getPerson` method of the angular service under test, and passes `id` as it's parameter.  This assumes the method returns a promise (see [https://github.com/johnpapa/angular-styleguide#style-y061](https://github.com/johnpapa/angular-styleguide#style-y061 "y061")). Prior to calling this method the http backend is setup with the appropriate response. Then after calling the method, the HTTP backend is flushed, the promised is resolved, and the results of the method or returned.
 
 ## When to use a ServiceTest?
 
