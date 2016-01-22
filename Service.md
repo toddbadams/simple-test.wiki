@@ -376,6 +376,9 @@ After the `testFn` function completes a module level tear down function is run, 
 
 The `testFn` is run immediately, so settings such as `dumpLogsOnTeardown` should be defined prior to the `describe` method.
 
+### `httpMethod(serviceMethodName, serviceMethodParams, options)`
+See data services example.
+
 #### `injectService({ name: 'myservice': value: { mymethod: sinon.stub() })` 
 Unit testing means testing in isolation, so dependencies on a service should be mocked or stubbed.  The `injectService` creates a mocked service and inserts it into angular with `angular.mock.module({'myService': function() { return { mymethod: sinon.stub() }; })`.
 
